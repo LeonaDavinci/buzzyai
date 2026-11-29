@@ -1,4 +1,5 @@
 import styles from "./Footer.module.css";
+import ContactEmail from "./ContactEmail";
 
 type FooterLink = { label: string; href: string };
 type FooterCol = { title: string; links: FooterLink[] };
@@ -30,7 +31,7 @@ const cols: FooterCol[] = [
     links: [
       { label: "About", href: "/" },
       { label: "Careers", href: "/" },
-      { label: "Contact", href: "mailto:support@buzzyai.video" },
+      { label: "Contact", href: "#contact" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Acceptable Use", href: "/aup" },
@@ -56,11 +57,15 @@ export default function Footer() {
         {cols.map((c) => (
           <div key={c.title} className={styles.col}>
             <h4>{c.title}</h4>
-            {c.links.map((l) => (
-              <a key={l.label} href={l.href}>
-                {l.label}
-              </a>
-            ))}
+            {c.links.map((l) =>
+              l.label === "Contact" ? (
+                <ContactEmail key="contact" />
+              ) : (
+                <a key={l.label} href={l.href}>
+                  {l.label}
+                </a>
+              )
+            )}
           </div>
         ))}
       </div>
