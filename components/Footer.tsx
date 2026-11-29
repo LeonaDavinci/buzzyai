@@ -1,7 +1,7 @@
 import styles from "./Footer.module.css";
 import ContactEmail from "./ContactEmail";
 
-type FooterLink = { label: string; href: string };
+type FooterLink = { label: string; href: string; revealEmail?: boolean };
 type FooterCol = { title: string; links: FooterLink[] };
 
 const cols: FooterCol[] = [
@@ -31,7 +31,7 @@ const cols: FooterCol[] = [
     links: [
       { label: "About", href: "/" },
       { label: "Careers", href: "/" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "#", revealEmail: true },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
       { label: "Acceptable Use", href: "/aup" },
@@ -58,8 +58,8 @@ export default function Footer() {
           <div key={c.title} className={styles.col}>
             <h4>{c.title}</h4>
             {c.links.map((l) =>
-              l.label === "Contact" ? (
-                <ContactEmail key="contact" />
+              l.revealEmail ? (
+                <ContactEmail key={l.label} />
               ) : (
                 <a key={l.label} href={l.href}>
                   {l.label}

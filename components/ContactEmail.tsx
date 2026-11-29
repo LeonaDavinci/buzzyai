@@ -1,37 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./Footer.module.css";
 
-/* Anti-scraper contact address: the email is stored as XOR'd char codes, so
-   it never appears in the static HTML (server-rendered) or as a plain string
-   in the JS bundle — regex/keyword scrapers find nothing to harvest. The
-   address is assembled only in the browser when a real user clicks Contact;
-   the mailto: href is likewise built at click time. */
+// Email is stored as XOR'd character codes (key 42) so neither the static
+// HTML nor a plain-string scan of the JS bundle contains a harvestable
+// "name@domain" or even the literal "buzzyai" sequence. It is reassembled
+// in the browser only after a real user clicks.
 const KEY = 42;
-const ENC = [72, 95, 80, 80, 83, 75, 67, 4, 70, 70, 73, 106, 77, 71, 75, 67, 70, 4, 73, 69, 71];
-
-const revealEmail = () => ENC.map((c) => String.fromCharCode(c ^ KEY)).join("");
+const ENC = [
+  72, 95, 80, 80, 83, 75, 67, 4, 70, 70, 73, 106, 77, 71, 75, 67,
+  70, 4, 73, 69, 71,
+];
 
 export default function ContactEmail() {
-  const [addr, setAddr] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
 
-  if (!addr) {
+  if (email) {
     return (
-      <a
-        href="#contact"
-        onClick={(e) => {
-          e.preventDefault();
-          setAddr(revealEmail());
-        }}
-      >
-        Contact
+      <a href={`mailto:${email}`} className={styles.revealedEmail}>
+        {email}
       </a>
     );
   }
 
   return (
-    <a href={`mailto:${addr}`} title="Click to open your mail client">
-      {addr}
-    </a>
+    <button
+      type="button"
+      className={styles.linkButton}
+      onClick={() =>
+        setEmail(ENC.map((code) => String.fromCharCode(code ^ KEY)).join(""))
+      }
+      aria-label="Show contact email"
+    >
+      Contact
+    </button>
   );
 }
