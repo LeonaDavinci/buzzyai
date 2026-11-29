@@ -239,7 +239,7 @@ const doc: LegalDoc = {
           blocks: [
             {
               type: "p",
-              text: "Due to the immediate and intangible nature of our digital services, subscription fees are generally non-refundable, except as expressly stated in these Terms. Our money-back guarantee is a 3-day window from the date of purchase; we do not offer a 7-day or 30-day money-back guarantee. The same 3-day refund commitment is stated on our pricing and checkout pages.",
+              text: "Due to the immediate and intangible nature of our digital services, subscription fees are generally non-refundable, except as expressly stated in these Terms. Our money-back guarantee is a 3-day window from the date of purchase, and it applies only if you have not used credits to generate an image or video. We do not offer a 7-day or 30-day money-back guarantee. The same 3-day refund commitment is stated on our pricing and checkout pages.",
             },
           ],
         },
@@ -249,12 +249,12 @@ const doc: LegalDoc = {
           blocks: [
             {
               type: "p",
-              text: "Our refund commitment is: if you are unable to use this website's Service to generate videos, you may request a full refund within 3 days of your purchase. This is the only money-back guarantee we offer.",
+              text: "Our refund commitment is: if you are unable to use this website's Service to generate videos, you may request a full refund within 3 days of your purchase, provided you have not used credits to generate an image or video. Once credits have been used and an image or video has been generated, the purchase is non-refundable. This is the only money-back guarantee we offer.",
             },
             {
               type: "bullets",
               items: [
-                "3-day guarantee: a full refund is available when you are unable to use the Service to generate videos and you submit your request within 3 days of the purchase date. No usage-quota condition applies to this guarantee.",
+                "3-day guarantee: a full refund is available when you are unable to use the Service to generate videos and you submit your request within 3 days of the purchase date — this guarantee applies only while you have not used credits to generate an image or video.",
                 "Duplicate charge: a full refund for any billing error resulting in a duplicate charge.",
                 "Verified service outage (≥72 hours): a pro-rated credit or refund for extended outages within our control.",
                 "Statutory rights: nothing in this Section limits any non-waivable withdrawal or refund right granted by applicable law (for example, the 14-day withdrawal right in the EU/UK). Such statutory rights apply independently of, and are not shortened by, the 3-day guarantee above.",
@@ -279,6 +279,7 @@ const doc: LegalDoc = {
             {
               type: "bullets",
               items: [
+                "Purchases where credits were used and an image or video was successfully generated — once a result has been produced, the purchase is non-refundable.",
                 "Requests under the 3-day guarantee submitted more than 3 days after the initial purchase.",
                 "Fees for subscription periods already used, except as expressly noted in Section 7.2.",
                 "Requests based only on dissatisfaction with output quality where the Service was in fact able to generate videos.",

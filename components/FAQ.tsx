@@ -1,5 +1,15 @@
 import { faqs } from "@/lib/data";
 import styles from "./FAQ.module.css";
+import RevealEmailInline from "./RevealEmailInline";
+
+/* Support address in answers is a {{EMAIL}} placeholder, swapped for a
+   click-to-reveal component at render time so it never sits in static HTML. */
+function Answer({ text }: { text: string }) {
+  const marker = "{{EMAIL}}";
+  if (!text.includes(marker)) return <>{text}</>;
+  const [before, after] = text.split(marker);
+  return <>{before}<RevealEmailInline />{after}</>;
+}
 
 export default function FAQ() {
   return (
@@ -14,7 +24,7 @@ export default function FAQ() {
                 {f.q}
                 <span className={styles.icon}>+</span>
               </summary>
-              <p className={styles.a}>{f.a}</p>
+              <p className={styles.a}><Answer text={f.a} /></p>
             </details>
           ))}
         </div>
