@@ -106,9 +106,9 @@ export const PAYMENT_PROCESSOR = "Waffo Pancake";
 export const PAYMENT_NOTE =
   "Secure payment via Waffo Pancake (Merchant of Record)";
 export const REFUND_NOTE =
-  "Full refund within 3 days if you can't generate videos";
+  "Full refund within 3 days if you can't generate videos — not available once credits are used and a result is generated";
 export const REFUND_TERMS =
-  "If you are unable to use the Service to generate videos, you may request a full refund within 3 days of your purchase.";
+  "If you are unable to use the Service to generate videos, you may request a full refund within 3 days of your purchase, provided you have not used credits to generate an image or video. Once credits have been used and an image or video has been generated, the purchase is non-refundable.";
 
 /**
  * Checkout destinations.
@@ -281,7 +281,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is your refund policy?",
-    a: `${REFUND_TERMS} Contact buzzyai.video@gmail.com within 3 days of your purchase with your account email and transaction ID. See Section 7 of our Terms of Service for full details.`,
+    a: `${REFUND_TERMS} Contact {{EMAIL}} within 3 days of your purchase with your account email and transaction ID. See Section 7 of our Terms of Service for full details.`,
   },
 ];
 

@@ -9,8 +9,8 @@ import styles from "./Footer.module.css";
 // in the browser only after a real user clicks.
 const KEY = 42;
 const ENC = [
-  72, 95, 80, 80, 83, 75, 67, 4, 92, 67, 78, 79, 69, 106, 77, 71, 75, 67,
-  70, 4, 73, 69, 71,
+  72, 95, 80, 80, 83, 75, 67, 4, 92, 67, 78, 79, 69, 106, 77, 71,
+  75, 67, 70, 4, 73, 69, 71,
 ];
 
 export default function ContactEmail() {
