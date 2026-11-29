@@ -119,7 +119,7 @@ export default function Legal({ doc }: { doc: LegalDoc }) {
 
             <div className={styles.contact}>
               Questions about this document?{" "}
-              <a href="mailto:support@buzzyai.video">support@buzzyai.video</a>
+              <a href="mailto:buzzyai.video@gmail.com">buzzyai.video@gmail.com</a>
             </div>
             <div className={styles.back}>
               <Link href="/">← Back to BuzzyAI.Video</Link>
