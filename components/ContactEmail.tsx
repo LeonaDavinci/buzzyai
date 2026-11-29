@@ -3,12 +3,14 @@
 import { useState } from "react";
 import styles from "./Footer.module.css";
 
-// Email is stored as character codes so no crawler can scrape a plain
-// "name@domain" string from the static HTML or the JS source. It is
-// reassembled in the browser only after a real user click.
-const EMAIL_CODES = [
-  98, 117, 122, 122, 121, 97, 105, 46, 118, 105, 100, 101, 111, 64, 103, 109,
-  97, 105, 108, 46, 99, 111, 109,
+// Email is stored as XOR'd character codes (key 42) so neither the static
+// HTML nor a plain-string scan of the JS bundle contains a harvestable
+// "name@domain" or even the literal "buzzyai" sequence. It is reassembled
+// in the browser only after a real user clicks.
+const KEY = 42;
+const ENC = [
+  72, 95, 80, 80, 83, 75, 67, 4, 92, 67, 78, 79, 69, 106, 77, 71, 75, 67,
+  70, 4, 73, 69, 71,
 ];
 
 export default function ContactEmail() {
@@ -27,7 +29,7 @@ export default function ContactEmail() {
       type="button"
       className={styles.linkButton}
       onClick={() =>
-        setEmail(EMAIL_CODES.map((code) => String.fromCharCode(code)).join(""))
+        setEmail(ENC.map((code) => String.fromCharCode(code ^ KEY)).join(""))
       }
       aria-label="Show contact email"
     >
