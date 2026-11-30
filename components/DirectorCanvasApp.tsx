@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { models } from "@/lib/data";
+import { starterModels } from "@/lib/data";
 import PricingJump from "./PricingJump";
 import styles from "./DirectorCanvasApp.module.css";
 
@@ -57,7 +57,7 @@ export default function DirectorCanvasApp() {
   const [status, setStatus] = useState<Status>("idle");
   const [board, setBoard] = useState<string[]>([]);
   const [progress, setProgress] = useState(0);
-  const [model, setModel] = useState("Seedance 2.5");
+  const [model, setModel] = useState("Veo 3.1 Quality");
   const [scanning, setScanning] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -220,7 +220,7 @@ export default function DirectorCanvasApp() {
         <div className={styles.block}>
           <label className={styles.label}>Model</label>
           <div className={styles.modelRow}>
-            {models.slice(0, 6).map((m) => (
+            {starterModels.slice(0, 6).map((m) => (
               <button
                 key={m.name}
                 className={`${styles.chip} ${model === m.name ? styles.chipOn : ""}`}

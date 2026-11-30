@@ -33,7 +33,7 @@ const features = [
   },
   {
     t: "Any model, 4K out",
-    d: "Render with Seedance, Kling, Veo and more, then export 4K.",
+    d: "Render with MiniMax, Kling, Veo and more, then export 4K.",
   },
 ];
 

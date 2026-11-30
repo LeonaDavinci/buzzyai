@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | BuzzyAI.Video",
   },
   description:
-    "BuzzyAI.Video is an AI video directing workspace: it aggregates 30+ leading models including Seedance, Veo, Kling, Wan, Runway, Grok and more into one canvas, with storyboard, multi-angle camera control and real-time relighting so anyone can direct 4K cinematic shorts, animations and music videos.",
+    "BuzzyAI.Video is an AI video directing workspace: it aggregates 30+ leading models including Veo, Kling, Wan, Grok and more into one canvas, with storyboard, multi-angle camera control and real-time relighting so anyone can direct 4K cinematic shorts, animations and music videos.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

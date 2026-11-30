@@ -1,4 +1,4 @@
-import { models } from "@/lib/data";
+import { starterModels } from "@/lib/data";
 import styles from "./ModelGrid.module.css";
 
 export default function ModelGrid() {
@@ -15,7 +15,7 @@ export default function ModelGrid() {
         </p>
 
         <div className={styles.grid}>
-          {models.map((m) => (
+          {starterModels.map((m) => (
             <div
               key={m.name}
               className={`${styles.card} ${m.featured ? styles.featured : ""}`}
