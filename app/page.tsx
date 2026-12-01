@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import NewsBanner from "@/components/NewsBanner";
 import Hero from "@/components/Hero";
 import StoryboardCreator from "@/components/StoryboardCreator";
 import ModelGrid from "@/components/ModelGrid";
@@ -54,6 +55,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <NewsBanner />
       <main>
         <Hero />
         <GoogleDisclosure />

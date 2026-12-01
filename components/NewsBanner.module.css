@@ -1,0 +1,53 @@
+.banner {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 197, 24, 0.14),
+    rgba(245, 197, 24, 0.05) 55%,
+    transparent
+  );
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 20px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #1a1400;
+  background: var(--gold);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.text {
+  color: var(--text-2);
+}
+
+.text strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.link {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.link:hover {
+  filter: brightness(1.15);
+}
