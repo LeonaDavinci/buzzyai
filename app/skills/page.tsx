@@ -107,9 +107,9 @@ const categories = [
     desc: "Pick the right AI model for each shot type and style.",
     tips: [
       {
-        icon: "SD",
-        heading: "Seedance for Motion",
-        body: "Seedance excels at fluid, natural motion - water, hair, fabric, crowd scenes. Use it when movement quality matters more than fine detail. Best for music videos and nature shots.",
+        icon: "WN",
+        heading: "Wan for Directed Motion",
+        body: "Wan excels at fluid, directed motion - water, hair, fabric, crowd scenes. Use it when movement quality matters more than fine detail. Best for music videos and nature shots.",
         tag: "Motion",
       },
       {

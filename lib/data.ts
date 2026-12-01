@@ -48,6 +48,14 @@ export const models: ModelItem[] = [
   { name: "Z-Image Turbo", desc: "Fast lightweight image model" },
 ];
 
+/** Models excluded from the Starter plan's public intro and feature UI.
+ *  Higher tiers can still expose the full catalogue in the studio. */
+const STARTER_EXCLUDED_TERMS = ["seedance", "runway", "magi"];
+
+export const starterModels: ModelItem[] = models.filter(
+  (m) => !STARTER_EXCLUDED_TERMS.some((term) => m.name.toLowerCase().includes(term))
+);
+
 export interface Tool {
   title: string;
   desc: string;
@@ -145,7 +153,7 @@ export const plans: Plan[] = [
       "~62 video generations / month",
       "720p video · 4K image",
       "8 parallel generations",
-      "Core model access",
+      "Core models only — Seedance, Runway and MAGI-2 excluded",
       "Community support",
     ],
     cta: "Choose plan",
@@ -249,11 +257,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which AI models are supported?",
-    a: "We bring 30+ leading video and image models into one canvas — Seedance 2.0, Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Runway, Grok Imagine, MAGI-2, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter includes core model access; Creator and Studio unlock all available models with a priority render queue on Creator and above.",
+    a: "We bring 30+ leading video and image models into one canvas — Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Grok Imagine, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter includes core models only; Seedance, Runway and MAGI-2 are not included on Starter. Creator and Studio unlock all available models with a priority render queue on Creator and above.",
   },
   {
     q: "What is MAGI-2 and why is it getting attention?",
-    a: "MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. Exact model availability depends on your plan.",
+    a: "MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. MAGI-2 is not included on Starter; availability depends on your plan.",
   },
   {
     q: "What video quality and output volume do I get?",
