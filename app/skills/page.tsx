@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CANVAS_URL } from "@/lib/data";
 import styles from "./skills.module.css";
 
 export const metadata: Metadata = {
@@ -193,7 +194,7 @@ export default function SkillsPage() {
               workflows, this is everything we have learned from directing
               thousands of AI clips.
             </p>
-            <a href="https://gen.buzzyai.video" className="btn btn-primary">
+            <a href={CANVAS_URL} className="btn btn-primary">
               Open Director Canvas
             </a>
           </div>
@@ -281,7 +282,7 @@ export default function SkillsPage() {
                 Open the Director Canvas and try every technique above on your
                 own scene. Your first directed clip is free.
               </p>
-              <a href="https://gen.buzzyai.video" className="btn btn-primary">
+              <a href={CANVAS_URL} className="btn btn-primary">
                 Start directing now
               </a>
             </div>

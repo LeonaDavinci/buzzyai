@@ -53,9 +53,90 @@
   margin-top: 40px;
 }
 
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.previewNote {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.previewNote a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.step {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+}
+
+.stepNum {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.step h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.step p {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 8px;
+}
+
+.faqList {
+  display: grid;
+  gap: 14px;
+  margin-top: 40px;
+  max-width: 900px;
+}
+
+.faqItem {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+}
+
+.faqItem h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.faqItem p {
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
 .featGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 44px;
 }
@@ -111,6 +192,10 @@
 @media (max-width: 900px) {
   .featGrid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
   }
 }
 

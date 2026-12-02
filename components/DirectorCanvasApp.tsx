@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { starterModels } from "@/lib/data";
+import { CANVAS_URL, starterModels } from "@/lib/data";
 import PricingJump from "./PricingJump";
 import styles from "./DirectorCanvasApp.module.css";
 
@@ -289,8 +289,11 @@ export default function DirectorCanvasApp() {
           </div>
         </div>
 
-        <PricingJump className={`btn btn-primary ${styles.generate}`}>
-          {status === "done" ? "Generate again" : "Generate video"}
+        <PricingJump
+          className={`btn btn-primary ${styles.generate}`}
+          href={CANVAS_URL}
+        >
+          {status === "done" ? "Generate again" : "Generate in the canvas"}
         </PricingJump>
       </div>
     </div>

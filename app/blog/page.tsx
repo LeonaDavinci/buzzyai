@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CANVAS_URL } from "@/lib/data";
 import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
@@ -253,7 +254,7 @@ export default function BlogPage() {
                 Put what you just read into practice. Open the Director Canvas
                 and start your first AI-directed clip today.
               </p>
-              <a href="https://gen.buzzyai.video" className="btn btn-primary">
+              <a href={CANVAS_URL} className="btn btn-primary">
                 Open Director Canvas
               </a>
             </div>

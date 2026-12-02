@@ -128,6 +128,9 @@ export const REFUND_TERMS =
  */
 export const GEN_APP_URL = "https://gen.buzzyai.video";
 
+/** The Director Canvas workspace inside the gen app. */
+export const CANVAS_URL = `${GEN_APP_URL}/canvas`;
+
 export const CHECKOUT = {
   starter:
     process.env.NEXT_PUBLIC_WAFFO_STARTER_URL ?? `${GEN_APP_URL}/payment?plan=starter`,
