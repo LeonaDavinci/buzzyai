@@ -83,6 +83,12 @@ export default function Pricing() {
                   </span>
                 )}
                 <p className={styles.desc}>{p.desc}</p>
+                {p.promo && (
+                  <div className={styles.promo}>
+                    <strong>{p.promo}</strong>
+                    <span>{p.promoDetail}</span>
+                  </div>
+                )}
                 {billing === "yearly" && p.annualPerk && (
                   <div className={styles.perk}>
                     <strong>{p.annualPerk}</strong>

@@ -80,6 +80,35 @@
   margin-top: 6px;
 }
 
+.promo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  background: linear-gradient(120deg, rgba(245, 197, 24, 0.24), rgba(245, 197, 24, 0.06));
+  box-shadow: 0 0 18px rgba(245, 197, 24, 0.14);
+}
+
+.promo strong {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #1a1400;
+  background: var(--gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.promo span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 .perk {
   display: flex;
   flex-direction: column;

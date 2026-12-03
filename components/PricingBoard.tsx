@@ -119,6 +119,12 @@ export default function PricingBoard() {
                     </span>
                   )}
                   <p className={pricing.desc}>{p.desc}</p>
+                  {p.promo && (
+                    <div className={pricing.promo}>
+                      <strong>{p.promo}</strong>
+                      <span>{p.promoDetail}</span>
+                    </div>
+                  )}
                   {billing === "yearly" && p.annualPerk && (
                     <div className={pricing.perk}>
                       <strong>{p.annualPerk}</strong>
@@ -284,6 +290,12 @@ export default function PricingBoard() {
                     Switch to annual to unlock →
                   </button>
                 )}
+              </div>
+            )}
+            {plan.promo && (
+              <div className={pricing.promo}>
+                <strong>{plan.promo}</strong>
+                <span>{plan.promoDetail}</span>
               </div>
             )}
           </div>

@@ -77,6 +77,12 @@ export default function PaymentLanding({
                 paying monthly.
               </p>
             )}
+            {data.promo && (
+              <div className={styles.promo}>
+                <strong>{data.promo}</strong>
+                <span>{data.promoDetail}</span>
+              </div>
+            )}
             {cycle === "yearly" && data.annualPerk && (
               <div className={styles.perk}>
                 <strong>{data.annualPerk}</strong>

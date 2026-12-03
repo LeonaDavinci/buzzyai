@@ -104,6 +104,9 @@ export interface Plan {
   featuresYearly?: string[];
   annualPerk?: string;
   annualUpsell?: string;
+  /** Time-limited credit promotion, highlighted on every pricing surface. */
+  promo?: string;
+  promoDetail?: string;
   featured?: boolean;
   cta: string;
   href?: string; // CTA destination (homepage / nav jump)
@@ -187,18 +190,21 @@ export const plans: Plan[] = [
     priceYearly: 20,
     unit: "/mo",
     desc: "For serious everyday creators.",
-    credits: "3,600 / mo",
+    credits: "3,800 / mo",
     videos: "~150 / mo",
     quality: "2K video · 4K image",
     parallel: "12 tasks",
     features: [
-      "3,600 credits / month",
+      "3,800 credits / month (200 promo credits)",
       "~150 video generations / month",
       "2K video · 4K image",
       "12 parallel generations",
       "All models · priority render queue",
       "Storyboard / Camera / Light",
     ],
+    promo: "This week's promo · +200 credits",
+    promoDetail:
+      "3,800 credits instead of 3,600 — on both monthly and annual billing.",
     featured: true,
     cta: "Choose plan",
     href: "/pricing#checkout",
@@ -303,7 +309,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "How do credits work?",
-    a: "Each plan includes a monthly credit allowance: 1,500 credits on Starter, 3,600 on Creator and 8,000 on Studio. Every generation consumes credits based on the model, resolution and clip length, and your allowance resets each billing cycle.",
+    a: "Each plan includes a monthly credit allowance: 1,500 credits on Starter, 3,800 on Creator (including this week's 200-credit promo) and 8,000 on Studio. Every generation consumes credits based on the model, resolution and clip length, and your allowance resets each billing cycle.",
   },
   {
     q: "How much am I charged, and how often?",

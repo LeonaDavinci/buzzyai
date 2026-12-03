@@ -153,7 +153,7 @@ moving image.
 
 - **What extra do I get when I pay for Starter annually?** — Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.0, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.
 
-- **How do credits work?** — 1,500 credits on Starter, 3,600 on Creator, 8,000 on Studio. Generation cost varies by model, resolution and clip length; the allowance resets each billing cycle.
+- **How do credits work?** — 1,500 credits on Starter, 3,800 on Creator (including this week's 200-credit promo), 8,000 on Studio. Generation cost varies by model, resolution and clip length; the allowance resets each billing cycle.
 
 - **How much am I charged, and how often?** — Monthly: Starter $12, Creator $25, Studio $49. Annual: $120, $240, $468 once a year (= $10, $20, $39 per month). Same prices on the homepage, the pricing page and at checkout.
 
