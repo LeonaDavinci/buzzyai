@@ -7,6 +7,8 @@ import {
   monthlyEquivalent,
   annualSaving,
   billedNote,
+  featuresFor,
+  qualityFor,
   MAX_ANNUAL_SAVING,
   PAYMENT_NOTE,
   REFUND_NOTE,
@@ -91,6 +93,8 @@ export default function PricingBoard() {
             {plans.map((p) => {
               const pPerMonth = monthlyEquivalent(p, billing);
               const pSaving = annualSaving(p);
+              const features = featuresFor(p, billing);
+              const quality = qualityFor(p, billing);
               const cardLabel = p.checkoutUrl ? "Choose plan" : p.cta;
               return (
                 <div
@@ -115,6 +119,23 @@ export default function PricingBoard() {
                     </span>
                   )}
                   <p className={pricing.desc}>{p.desc}</p>
+                  {billing === "yearly" && p.annualPerk && (
+                    <div className={pricing.perk}>
+                      <strong>{p.annualPerk}</strong>
+                      <span>
+                        Seedance 2.0, MAGI-2, Runway and every other model — at
+                        1080p.
+                      </span>
+                    </div>
+                  )}
+                  {billing === "monthly" && p.annualUpsell && (
+                    <div className={pricing.upsell}>
+                      <span>{p.annualUpsell}</span>
+                      <button type="button" onClick={() => setBilling("yearly")}>
+                        Switch to annual →
+                      </button>
+                    </div>
+                  )}
                   <dl className={pricing.stats}>
                     <div className={pricing.stat}>
                       <dt className={pricing.statLabel}>Credits</dt>
@@ -126,7 +147,7 @@ export default function PricingBoard() {
                     </div>
                     <div className={pricing.stat}>
                       <dt className={pricing.statLabel}>Quality</dt>
-                      <dd className={pricing.statValue}>{p.quality}</dd>
+                      <dd className={pricing.statValue}>{quality}</dd>
                     </div>
                     <div className={pricing.stat}>
                       <dt className={pricing.statLabel}>Parallel</dt>
@@ -146,7 +167,7 @@ export default function PricingBoard() {
                     {cardLabel}
                   </button>
                   <ul className={pricing.features}>
-                    {p.features.map((f) => (
+                    {features.map((f) => (
                       <li key={f}>
                         <span className={pricing.check}>✓</span>
                         {f}
@@ -251,6 +272,20 @@ export default function PricingBoard() {
               Full refund terms are in our{" "}
               <a href="/terms">Terms of Service</a>.
             </p>
+            {plan.name === "Starter" && (
+              <div className={pricing.upsell}>
+                <span>
+                  {billing === "yearly"
+                    ? "Your annual Starter includes every model — Seedance 2.0, MAGI-2, Runway and more — plus 1080p video."
+                    : plan.annualUpsell}
+                </span>
+                {billing === "monthly" && (
+                  <button type="button" onClick={() => setBilling("yearly")}>
+                    Switch to annual to unlock →
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>

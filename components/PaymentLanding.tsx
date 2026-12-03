@@ -8,6 +8,7 @@ import {
   monthlyEquivalent,
   annualSaving,
   billedNote,
+  featuresFor,
   PAYMENT_NOTE,
   REFUND_NOTE,
 } from "@/lib/data";
@@ -31,6 +32,7 @@ export default function PaymentLanding({
   const cycle: BillingCycle = billing === "monthly" ? "monthly" : "yearly";
   const perMonth = monthlyEquivalent(data, cycle);
   const saving = annualSaving(data);
+  const features = featuresFor(data, cycle);
 
   // Fire tracking on page load (begin_checkout) — this is what tells you a
   // user actually clicked "Continue to secure checkout" from /pricing.
@@ -75,8 +77,22 @@ export default function PaymentLanding({
                 paying monthly.
               </p>
             )}
+            {cycle === "yearly" && data.annualPerk && (
+              <div className={styles.perk}>
+                <strong>{data.annualPerk}</strong>
+                <span>
+                  Seedance 2.0, MAGI-2, Runway and every other model — at 1080p.
+                </span>
+              </div>
+            )}
+            {cycle === "monthly" && data.annualUpsell && (
+              <div className={styles.upsell}>
+                <span>{data.annualUpsell}</span>
+                <Link href="/pricing">Compare annual plans →</Link>
+              </div>
+            )}
             <ul className={styles.features}>
-              {data.features.map((f) => (
+              {features.map((f) => (
                 <li key={f}>
                   <span className={styles.check}>✓</span>
                   {f}

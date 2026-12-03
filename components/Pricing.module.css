@@ -208,6 +208,62 @@
   font-weight: 800;
 }
 
+.perk {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-gold);
+  border-radius: 9px;
+  background: linear-gradient(120deg, rgba(245, 197, 24, 0.16), rgba(245, 197, 24, 0.04));
+}
+
+.perk strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.perk span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.upsell {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.upsell span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.upsell button {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upsell button:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;

@@ -80,6 +80,51 @@
   margin-top: 6px;
 }
 
+.perk {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-gold);
+  border-radius: 9px;
+  background: linear-gradient(120deg, rgba(245, 197, 24, 0.16), rgba(245, 197, 24, 0.04));
+}
+
+.perk strong {
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.perk span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.upsell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.upsell span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.upsell a {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .features {
   list-style: none;
   display: flex;

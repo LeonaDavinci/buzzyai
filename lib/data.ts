@@ -48,8 +48,8 @@ export const models: ModelItem[] = [
   { name: "Z-Image Turbo", desc: "Fast lightweight image model" },
 ];
 
-/** Models excluded from the Starter plan's public intro and feature UI.
- *  Higher tiers can still expose the full catalogue in the studio. */
+/** Curated model subset for the interactive preview on the homepage.
+ *  Annual Starter and higher tiers unlock the full catalogue in the app. */
 const STARTER_EXCLUDED_TERMS = ["seedance", "runway", "magi"];
 
 export const starterModels: ModelItem[] = models.filter(
@@ -98,6 +98,12 @@ export interface Plan {
   quality: string;
   parallel: string;
   features: string[];
+  /** Annual-only capability overrides. Starter uses these to surface the
+   *  annual upgrade: full model catalogue + 1080p video. */
+  qualityYearly?: string;
+  featuresYearly?: string[];
+  annualPerk?: string;
+  annualUpsell?: string;
   featured?: boolean;
   cta: string;
   href?: string; // CTA destination (homepage / nav jump)
@@ -150,15 +156,27 @@ export const plans: Plan[] = [
     credits: "1,500 / mo",
     videos: "~62 / mo",
     quality: "720p video · 4K image",
+    qualityYearly: "1080p video · 4K image",
     parallel: "8 tasks",
     features: [
       "1,500 credits / month",
       "~62 video generations / month",
       "720p video · 4K image",
       "8 parallel generations",
-      "Core models only — Seedance, Runway and MAGI-2 excluded",
+      "Core models only on monthly — Seedance, MAGI-2 and Runway excluded",
       "Community support",
     ],
+    featuresYearly: [
+      "1,500 credits / month",
+      "~62 video generations / month",
+      "1080p video · 4K image",
+      "8 parallel generations",
+      "All models unlocked — Seedance, MAGI-2, Runway & more",
+      "Community support",
+    ],
+    annualPerk: "Annual only · All models + 1080p video",
+    annualUpsell:
+      "Monthly Starter is 720p with core models. Switch to annual to unlock Seedance, MAGI-2, Runway and 1080p video.",
     cta: "Choose plan",
     href: "/pricing#checkout",
     checkoutUrl: CHECKOUT.starter,
@@ -225,6 +243,15 @@ export function chargePerCycle(p: Plan, cycle: BillingCycle): number {
   return cycle === "yearly" ? p.priceYearly * 12 : p.priceMonthly;
 }
 
+/** Cycle-aware capability copy — annual Starter unlocks the full catalogue. */
+export function qualityFor(p: Plan, cycle: BillingCycle): string {
+  return cycle === "yearly" ? p.qualityYearly ?? p.quality : p.quality;
+}
+
+export function featuresFor(p: Plan, cycle: BillingCycle): string[] {
+  return cycle === "yearly" ? p.featuresYearly ?? p.features : p.features;
+}
+
 /** Percentage saved per month by choosing annual billing. */
 export function annualSaving(p: Plan): number {
   return Math.round((1 - p.priceYearly / p.priceMonthly) * 100);
@@ -260,7 +287,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which AI models are supported?",
-    a: "We bring 30+ leading video and image models into one canvas — Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Grok Imagine, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter includes core models only; Seedance, Runway and MAGI-2 are not included on Starter. Creator and Studio unlock all available models with a priority render queue on Creator and above.",
+    a: "We bring 30+ leading video and image models into one canvas — Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Grok Imagine, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter on annual billing unlocks all models — including Seedance, MAGI-2 and Runway. Starter on monthly billing includes core models only. Creator and Studio also unlock the full catalogue, with a priority render queue on Creator and above.",
   },
   {
     q: "What is MAGI-2 and why is it getting attention?",
@@ -268,7 +295,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "What video quality and output volume do I get?",
-    a: "Starter: 720p video and 4K images, about 62 videos a month. Creator and Studio: 2K video and 4K images, about 150 and 333 videos a month respectively. Video counts are monthly estimates and vary by model, resolution and clip length — no plan includes unlimited generations.",
+    a: "Starter: 720p video on monthly billing, or 1080p video on annual billing, with 4K images and about 62 videos a month. Creator and Studio: 2K video and 4K images, about 150 and 333 videos a month respectively. Video counts are monthly estimates and vary by model, resolution and clip length — no plan includes unlimited generations.",
+  },
+  {
+    q: "What extra do I get when I pay for Starter annually?",
+    a: "Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.0, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.",
   },
   {
     q: "How do credits work?",

@@ -7,6 +7,7 @@ import {
   monthlyEquivalent,
   annualSaving,
   billedNote,
+  featuresFor,
   MAX_ANNUAL_SAVING,
   PAYMENT_NOTE,
   REFUND_NOTE,
@@ -62,6 +63,7 @@ export default function Pricing() {
           {plans.map((p) => {
             const perMonth = monthlyEquivalent(p, billing);
             const saving = annualSaving(p);
+            const features = featuresFor(p, billing);
             return (
               <div
                 key={p.name}
@@ -81,6 +83,23 @@ export default function Pricing() {
                   </span>
                 )}
                 <p className={styles.desc}>{p.desc}</p>
+                {billing === "yearly" && p.annualPerk && (
+                  <div className={styles.perk}>
+                    <strong>{p.annualPerk}</strong>
+                    <span>
+                      Seedance 2.0, MAGI-2, Runway and every other model — at
+                      1080p.
+                    </span>
+                  </div>
+                )}
+                {billing === "monthly" && p.annualUpsell && (
+                  <div className={styles.upsell}>
+                    <span>{p.annualUpsell}</span>
+                    <button type="button" onClick={() => setBilling("yearly")}>
+                      Switch to annual →
+                    </button>
+                  </div>
+                )}
                 <a
                   href={p.href ?? "#"}
                   className={`btn ${p.featured ? "btn-primary" : "btn-ghost"} ${
@@ -90,7 +109,7 @@ export default function Pricing() {
                   {p.cta}
                 </a>
                 <ul className={styles.features}>
-                  {p.features.map((f) => (
+                  {features.map((f) => (
                     <li key={f}>
                       <span className={styles.check}>✓</span>
                       {f}

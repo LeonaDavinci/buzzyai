@@ -145,13 +145,15 @@ moving image.
 
 - **Can I use it without any filmmaking background?** — Yes. Every plan includes the Director Canvas with storyboard generation, multi-angle camera control and real-time relighting.
 
-- **Which AI models are supported?** — We bring 30+ leading video and image models into one canvas: Seedance 2.0, Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Runway, Grok Imagine, MAGI-2, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter includes core model access; Creator and Studio unlock all available models, with a priority render queue on Creator and above.
+- **Which AI models are supported?** — We bring 30+ leading video and image models into one canvas: Seedance 2.0, Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Runway, Grok Imagine, MAGI-2, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter on annual billing unlocks all models — including Seedance, MAGI-2 and Runway. Starter on monthly billing includes core models only. Creator and Studio also unlock the full catalogue, with a priority render queue on Creator and above.
 
 - **What is MAGI-2 and why is it getting attention?** — MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. Exact model availability depends on your plan.
 
-- **What video quality and output volume do I get?** — Starter: 720p video and 4K images, about 83 videos a month. Creator and Studio: 2K video and 4K images, about 150 and 250 videos a month respectively. Counts are estimates; no plan includes unlimited generations.
+- **What video quality and output volume do I get?** — Starter: 720p video on monthly billing, or 1080p video on annual billing, with 4K images and about 62 videos a month. Creator and Studio: 2K video and 4K images, about 150 and 333 videos a month respectively. Counts are estimates; no plan includes unlimited generations.
 
-- **How do credits work?** — 2,000 credits on Starter, 3,600 on Creator, 6,000 on Studio. Generation cost varies by model, resolution and clip length; the allowance resets each billing cycle.
+- **What extra do I get when I pay for Starter annually?** — Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.0, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.
+
+- **How do credits work?** — 1,500 credits on Starter, 3,600 on Creator, 8,000 on Studio. Generation cost varies by model, resolution and clip length; the allowance resets each billing cycle.
 
 - **How much am I charged, and how often?** — Monthly: Starter $12, Creator $25, Studio $49. Annual: $120, $240, $468 once a year (= $10, $20, $39 per month). Same prices on the homepage, the pricing page and at checkout.
 

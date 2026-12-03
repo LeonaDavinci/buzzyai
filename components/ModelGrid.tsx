@@ -1,4 +1,4 @@
-import { starterModels } from "@/lib/data";
+import { models } from "@/lib/data";
 import styles from "./ModelGrid.module.css";
 
 export default function ModelGrid() {
@@ -10,12 +10,13 @@ export default function ModelGrid() {
           Create with the latest models, <span className="gold">one studio for all</span>
         </h2>
         <p className="section-sub">
-          No more jumping between apps. The leading video and image models live
-          in one place so you can pick the perfect engine for every shot.
+          All 30+ models — including Seedance 2.0, MAGI-2 and Runway — live in
+          one canvas. Annual plans, including Starter, unlock the full
+          catalogue; monthly Starter uses core models only.
         </p>
 
         <div className={styles.grid}>
-          {starterModels.map((m) => (
+          {models.map((m) => (
             <div
               key={m.name}
               className={`${styles.card} ${m.featured ? styles.featured : ""}`}
