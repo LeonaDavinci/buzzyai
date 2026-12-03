@@ -74,6 +74,10 @@ export default function Footer() {
         <span>© 2026 BuzzyAI.Video. All rights reserved.</span>
         <span>Direct consistent AI video</span>
       </div>
+      <div className={`container ${styles.disclaimer}`}>
+        BuzzyAI.Video is independently operated and is not owned by,
+        affiliated with, endorsed by, or associated with BUZZY.NOW.
+      </div>
     </footer>
   );
 }

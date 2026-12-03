@@ -75,6 +75,13 @@
   font-size: 13px;
 }
 
+.disclaimer {
+  padding: 0 24px 28px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 @media (max-width: 820px) {
   .top {
     grid-template-columns: 1fr 1fr;
