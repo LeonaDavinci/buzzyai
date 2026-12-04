@@ -9,6 +9,8 @@ import {
   annualSaving,
   billedNote,
   featuresFor,
+  normalizeBilling,
+  BIENNIAL_PROMO,
   PAYMENT_NOTE,
   REFUND_NOTE,
 } from "@/lib/data";
@@ -29,7 +31,7 @@ export default function PaymentLanding({
     plans[0];
   // The cycle is passed through from /pricing so the amount on this checkout
   // page is exactly the amount the visitor just saw on the pricing page.
-  const cycle: BillingCycle = billing === "monthly" ? "monthly" : "yearly";
+  const cycle: BillingCycle = normalizeBilling(billing);
   const perMonth = monthlyEquivalent(data, cycle);
   const saving = annualSaving(data);
   const features = featuresFor(data, cycle);
@@ -66,8 +68,10 @@ export default function PaymentLanding({
                 {data.unit} ·{" "}
                 {cycle === "yearly" ? "annual billing" : "monthly billing"}
               </span>
-              {cycle === "yearly" && (
-                <s className={styles.strike}>{usd(data.priceMonthly)}/mo</s>
+              {(cycle === "yearly" || cycle === "biennial") && (
+                <s className={styles.strike}>
+                  {usd(cycle === "biennial" ? data.priceYearly : data.priceMonthly)}/mo
+                </s>
               )}
             </div>
             <p className={styles.billed}>{billedNote(data, cycle)}</p>
@@ -75,6 +79,12 @@ export default function PaymentLanding({
               <p className={styles.billed}>
                 That is {usd(data.priceYearly)}/mo, saving {saving}% versus
                 paying monthly.
+              </p>
+            )}
+            {cycle === "biennial" && (
+              <p className={styles.billed}>
+                {BIENNIAL_PROMO.title} · {BIENNIAL_PROMO.totalMonths} months of
+                access for 2 × the annual price.
               </p>
             )}
             {data.promo && (

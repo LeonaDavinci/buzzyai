@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PricingBoard from "@/components/PricingBoard";
+import { normalizeBilling } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Pricing - BuzzyAI.Video | Plans & Subscription",
@@ -24,12 +25,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PricingPage() {
+export default function PricingPage({
+  searchParams,
+}: {
+  searchParams: { billing?: string };
+}) {
+  const initialBilling = normalizeBilling(searchParams?.billing);
   return (
     <>
       <Header />
       <main>
-        <PricingBoard />
+        <PricingBoard initialBilling={initialBilling} />
       </main>
       <Footer />
     </>

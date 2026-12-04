@@ -8,6 +8,8 @@ import {
   annualSaving,
   billedNote,
   featuresFor,
+  isAnnualLike,
+  BIENNIAL_PROMO,
   MAX_ANNUAL_SAVING,
   PAYMENT_NOTE,
   REFUND_NOTE,
@@ -19,6 +21,7 @@ export default function Pricing() {
   // Keep the default cycle identical to /pricing and /payment so the same plan
   // always shows the same price no matter where a visitor lands.
   const [billing, setBilling] = useState<BillingCycle>("yearly");
+  const annualLike = isAnnualLike(billing);
 
   return (
     <section className="section" id="pricing">
@@ -28,8 +31,8 @@ export default function Pricing() {
           Pick the <span className="gold">plan that fits your craft</span>
         </h2>
         <p className="section-sub">
-          Every plan is available with monthly or annual billing. Annual plans
-          are charged once a year at a lower per-month rate.
+          Every plan is available with monthly, annual or 2-year billing.
+          The 2-year option gives 30 months of access for 24 months of payment.
         </p>
 
         {/* ShipAny-style billing toggle */}
@@ -57,7 +60,22 @@ export default function Pricing() {
             Annually
             <span className={styles.save}>Save up to {MAX_ANNUAL_SAVING}%</span>
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={billing === "biennial"}
+            className={`${styles.toggleBtn} ${
+              billing === "biennial" ? styles.toggleActive : ""
+            }`}
+            onClick={() => setBilling("biennial")}
+          >
+            2 Years
+            <span className={styles.save}>6 months FREE</span>
+          </button>
         </div>
+        {billing === "biennial" && (
+          <p className={styles.biennialNote}>{BIENNIAL_PROMO.detail}</p>
+        )}
 
         <div className={styles.grid}>
           {plans.map((p) => {
@@ -82,6 +100,12 @@ export default function Pricing() {
                     monthly · save {saving}%
                   </span>
                 )}
+                {billing === "biennial" && (
+                  <span className={styles.billedNote}>
+                    <s className={styles.strike}>{usd(p.priceYearly)}/mo</s>{" "}
+                    annual rate · save {BIENNIAL_PROMO.discountPercent}%
+                  </span>
+                )}
                 <p className={styles.desc}>{p.desc}</p>
                 {p.promo && (
                   <div className={styles.promo}>
@@ -89,7 +113,7 @@ export default function Pricing() {
                     <span>{p.promoDetail}</span>
                   </div>
                 )}
-                {billing === "yearly" && p.annualPerk && (
+                {annualLike && p.annualPerk && (
                   <div className={styles.perk}>
                     <strong>{p.annualPerk}</strong>
                     <span>
@@ -107,7 +131,11 @@ export default function Pricing() {
                   </div>
                 )}
                 <a
-                  href={p.href ?? "#"}
+                  href={
+                    billing === "yearly"
+                      ? p.href ?? "#"
+                      : `/pricing?billing=${billing}#checkout`
+                  }
                   className={`btn ${p.featured ? "btn-primary" : "btn-ghost"} ${
                     styles.cta
                   }`}

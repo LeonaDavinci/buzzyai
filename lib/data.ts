@@ -80,7 +80,7 @@ export const tools: Tool[] = [
   },
 ];
 
-export type BillingCycle = "monthly" | "yearly";
+export type BillingCycle = "monthly" | "yearly" | "biennial";
 
 export interface Plan {
   name: string;
@@ -177,7 +177,7 @@ export const plans: Plan[] = [
       "All models unlocked — Seedance, MAGI-2, Runway & more",
       "Community support",
     ],
-    annualPerk: "Annual only · All models + 1080p video",
+    annualPerk: "Annual / 2-year only · All models + 1080p video",
     annualUpsell:
       "Monthly Starter is 720p with core models. Switch to annual to unlock Seedance, MAGI-2, Runway and 1080p video.",
     cta: "Choose plan",
@@ -239,23 +239,38 @@ export function usd(amount: number): string {
   return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
 }
 
-/** Per-month price displayed for a plan under a given billing cycle. */
+/** Annual and biennial billing share the same model/quality unlocks. */
+export function isAnnualLike(cycle: BillingCycle): boolean {
+  return cycle === "yearly" || cycle === "biennial";
+}
+
+export function normalizeBilling(value?: string | null): BillingCycle {
+  const v = String(value || "").toLowerCase();
+  if (v === "monthly") return "monthly";
+  if (v === "biennial" || v === "two-year" || v === "twoyear" || v === "2year") return "biennial";
+  return "yearly";
+}
+
+/** Per-month price displayed for a plan under a given billing cycle.
+ *  Biennial: pay 24 months up front, get 6 months free → 30 months access. */
 export function monthlyEquivalent(p: Plan, cycle: BillingCycle): number {
+  if (cycle === "biennial") return (p.priceYearly * 24) / 30;
   return cycle === "yearly" ? p.priceYearly : p.priceMonthly;
 }
 
 /** The amount actually charged in one payment for a billing cycle. */
 export function chargePerCycle(p: Plan, cycle: BillingCycle): number {
+  if (cycle === "biennial") return p.priceYearly * 24;
   return cycle === "yearly" ? p.priceYearly * 12 : p.priceMonthly;
 }
 
-/** Cycle-aware capability copy — annual Starter unlocks the full catalogue. */
+/** Cycle-aware capability copy — annual/2-year Starter unlocks the full catalogue. */
 export function qualityFor(p: Plan, cycle: BillingCycle): string {
-  return cycle === "yearly" ? p.qualityYearly ?? p.quality : p.quality;
+  return isAnnualLike(cycle) ? p.qualityYearly ?? p.quality : p.quality;
 }
 
 export function featuresFor(p: Plan, cycle: BillingCycle): string[] {
-  return cycle === "yearly" ? p.featuresYearly ?? p.features : p.features;
+  return isAnnualLike(cycle) ? p.featuresYearly ?? p.features : p.features;
 }
 
 /** Percentage saved per month by choosing annual billing. */
@@ -266,8 +281,22 @@ export function annualSaving(p: Plan): number {
 /** Largest annual discount across all plans, used on the billing toggle. */
 export const MAX_ANNUAL_SAVING = Math.max(...plans.map(annualSaving));
 
+/** 2-year offer: 24 paid months + 6 free months = 30 months of access. */
+export const BIENNIAL_PROMO = {
+  cycle: "biennial" as BillingCycle,
+  paidMonths: 24,
+  freeMonths: 6,
+  totalMonths: 30,
+  discountPercent: 20,
+  title: "Buy 2 years, get 6 months free",
+  detail: "30 months of access for 2 × the annual price — same models and credits every month, 20% lower effective monthly cost.",
+};
+
 /** Explains exactly what is charged and how often, for any plan/cycle. */
 export function billedNote(p: Plan, cycle: BillingCycle): string {
+  if (cycle === "biennial") {
+    return `Billed ${usd(chargePerCycle(p, "biennial"))} once every 2 years · 30 months access`;
+  }
   return cycle === "yearly"
     ? `Billed ${usd(chargePerCycle(p, "yearly"))} once a year`
     : `Billed ${usd(chargePerCycle(p, "monthly"))} every month`;
@@ -293,19 +322,23 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which AI models are supported?",
-    a: "We bring 30+ leading video and image models into one canvas — Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Grok Imagine, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter on annual billing unlocks all models — including Seedance, MAGI-2 and Runway. Starter on monthly billing includes core models only. Creator and Studio also unlock the full catalogue, with a priority render queue on Creator and above.",
+    a: "We bring 30+ leading video and image models into one canvas — Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Grok Imagine, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter on annual or 2-year billing unlocks all models — including Seedance, MAGI-2 and Runway. Starter on monthly billing includes core models only. Creator and Studio also unlock the full catalogue, with a priority render queue on Creator and above.",
   },
   {
     q: "What is MAGI-2 and why is it getting attention?",
-    a: "MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. MAGI-2 is not included on Starter; availability depends on your plan.",
+    a: "MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. MAGI-2 is included on Starter with annual or 2-year billing; monthly Starter is limited to core models.",
   },
   {
     q: "What video quality and output volume do I get?",
-    a: "Starter: 720p video on monthly billing, or 1080p video on annual billing, with 4K images and about 62 videos a month. Creator and Studio: 2K video and 4K images, about 150 and 333 videos a month respectively. Video counts are monthly estimates and vary by model, resolution and clip length — no plan includes unlimited generations.",
+    a: "Starter: 720p video on monthly billing, or 1080p video on annual / 2-year billing, with 4K images and about 62 videos a month. Creator and Studio: 2K video and 4K images, about 150 and 333 videos a month respectively. Video counts are monthly estimates and vary by model, resolution and clip length — no plan includes unlimited generations.",
   },
   {
     q: "What extra do I get when I pay for Starter annually?",
     a: "Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.0, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.",
+  },
+  {
+    q: "What does the 2-year plan include?",
+    a: "The 2-year option charges 24 months up front and grants 30 months of access — 6 months free. Credits are issued for all 30 months at once, and the effective monthly rate is 20% lower than annual billing. Annual and 2-year Starter both unlock all models and 1080p video; monthly Starter stays on core models at 720p.",
   },
   {
     q: "How do credits work?",

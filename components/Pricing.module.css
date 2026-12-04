@@ -49,6 +49,15 @@
   background: rgba(26, 20, 0, 0.18);
 }
 
+.biennialNote {
+  text-align: center;
+  color: var(--gold);
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 12px auto 0;
+  max-width: 720px;
+}
+
 .billedNote {
   display: block;
   font-size: 12px;

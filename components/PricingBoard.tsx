@@ -9,6 +9,9 @@ import {
   billedNote,
   featuresFor,
   qualityFor,
+  isAnnualLike,
+  normalizeBilling,
+  BIENNIAL_PROMO,
   MAX_ANNUAL_SAVING,
   PAYMENT_NOTE,
   REFUND_NOTE,
@@ -17,9 +20,14 @@ import type { BillingCycle } from "@/lib/data";
 import pricing from "./Pricing.module.css";
 import styles from "./PricingBoard.module.css";
 
-export default function PricingBoard() {
+export default function PricingBoard({
+  initialBilling = "yearly",
+}: {
+  initialBilling?: BillingCycle;
+}) {
   // Same default cycle as the homepage and the /payment checkout page.
-  const [billing, setBilling] = useState<BillingCycle>("yearly");
+  const [billing, setBilling] = useState<BillingCycle>(initialBilling);
+  const annualLike = isAnnualLike(billing);
   const [selected, setSelected] = useState<string>(
     plans.find((p) => p.featured)?.name ?? plans[0].name
   );
@@ -87,7 +95,22 @@ export default function PricingBoard() {
                 Save up to {MAX_ANNUAL_SAVING}%
               </span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={billing === "biennial"}
+              className={`${pricing.toggleBtn} ${
+                billing === "biennial" ? pricing.toggleActive : ""
+              }`}
+              onClick={() => setBilling("biennial")}
+            >
+              2 Years
+              <span className={pricing.save}>6 months FREE</span>
+            </button>
           </div>
+          {billing === "biennial" && (
+            <p className={pricing.biennialNote}>{BIENNIAL_PROMO.detail}</p>
+          )}
 
           <div className={pricing.grid}>
             {plans.map((p) => {
@@ -118,6 +141,12 @@ export default function PricingBoard() {
                       monthly · save {pSaving}%
                     </span>
                   )}
+                  {billing === "biennial" && (
+                    <span className={pricing.billedNote}>
+                      <s className={pricing.strike}>{usd(p.priceYearly)}/mo</s>{" "}
+                      annual rate · save {BIENNIAL_PROMO.discountPercent}%
+                    </span>
+                  )}
                   <p className={pricing.desc}>{p.desc}</p>
                   {p.promo && (
                     <div className={pricing.promo}>
@@ -125,7 +154,7 @@ export default function PricingBoard() {
                       <span>{p.promoDetail}</span>
                     </div>
                   )}
-                  {billing === "yearly" && p.annualPerk && (
+                  {annualLike && p.annualPerk && (
                     <div className={pricing.perk}>
                       <strong>{p.annualPerk}</strong>
                       <span>
@@ -272,17 +301,19 @@ export default function PricingBoard() {
               {PAYMENT_NOTE} · {REFUND_NOTE} · Cancel anytime
             </p>
             <p className={styles.secure}>
-              {billing === "yearly"
-                ? `Annual billing saves ${saving}% versus paying monthly. `
-                : `Switch to annual billing to save ${saving}% per month. `}
+              {billing === "biennial"
+                ? `2-year billing saves ${BIENNIAL_PROMO.discountPercent}% versus annual and gives 6 months free. `
+                : billing === "yearly"
+                  ? `Annual billing saves ${saving}% versus paying monthly. `
+                  : `Switch to annual billing to save ${saving}% per month. `}
               Full refund terms are in our{" "}
               <a href="/terms">Terms of Service</a>.
             </p>
             {plan.name === "Starter" && (
               <div className={pricing.upsell}>
                 <span>
-                  {billing === "yearly"
-                    ? "Your annual Starter includes every model — Seedance 2.0, MAGI-2, Runway and more — plus 1080p video."
+                  {annualLike
+                    ? "Your annual or 2-year Starter includes every model — Seedance 2.0, MAGI-2, Runway and more — plus 1080p video."
                     : plan.annualUpsell}
                 </span>
                 {billing === "monthly" && (

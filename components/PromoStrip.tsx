@@ -1,4 +1,4 @@
-import { plans } from "@/lib/data";
+import { BIENNIAL_PROMO, plans, usd } from "@/lib/data";
 import styles from "./PromoStrip.module.css";
 
 export default function PromoStrip() {
@@ -32,6 +32,21 @@ export default function PromoStrip() {
           </div>
           <a href="/pricing#plans" className={styles.link}>
             Claim it →
+          </a>
+        </div>
+
+        <div className={styles.card}>
+          <span className={styles.tag}>2-YEAR DEAL</span>
+          <div className={styles.copy}>
+            <strong>{BIENNIAL_PROMO.title}</strong>
+            <p>
+              {BIENNIAL_PROMO.totalMonths} months of access for 2 × the annual
+              price · Starter {usd(plans[0].priceYearly * 24)}, Creator{" "}
+              {usd(plans[1].priceYearly * 24)}. 20% lower effective rate.
+            </p>
+          </div>
+          <a href="/pricing?billing=biennial#plans" className={styles.link}>
+            See 2-year →
           </a>
         </div>
       </div>
