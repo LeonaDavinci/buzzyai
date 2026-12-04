@@ -4,12 +4,17 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <a href="/" className={styles.logo}>
-          <span className={styles.logoMark}>◐</span>
-          <span className={styles.logoText}>
-            BuzzyAI<span className="gold">.Video</span>
+        <div className={styles.logoWrap}>
+          <a href="/" className={styles.logo}>
+            <span className={styles.logoMark}>◐</span>
+            <span className={styles.logoText}>
+              BuzzyAI<span className="gold">.Video</span>
+            </span>
+          </a>
+          <span className={styles.disclaimer}>
+            We are NOT affiliated with BUZZY.NOW!
           </span>
-        </a>
+        </div>
         <nav className={styles.nav}>
           <a href="/#models">Models</a>
           <a href="/skills">Skills</a>

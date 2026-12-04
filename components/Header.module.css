@@ -32,6 +32,21 @@
   color: var(--text);
 }
 
+.logoWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.disclaimer {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .nav {
   display: flex;
   gap: 30px;
@@ -68,6 +83,10 @@
 
 @media (max-width: 560px) {
   .signin {
+    display: none;
+  }
+
+  .disclaimer {
     display: none;
   }
 }
