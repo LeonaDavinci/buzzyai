@@ -9,7 +9,7 @@ export default function PromoStrip() {
   return (
     <section className={styles.strip} aria-label="Current promotions">
       <div className={`container ${styles.inner}`}>
-        <div className={styles.card}>
+        <div className={`${styles.card} ${styles.cardHot}`}>
           <span className={styles.tag}>THIS WEEK</span>
           <div className={styles.copy}>
             <strong>{creator.promo}</strong>

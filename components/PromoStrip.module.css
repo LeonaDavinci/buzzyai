@@ -30,6 +30,25 @@
   box-shadow: 0 8px 26px rgba(245, 197, 24, 0.09);
 }
 
+.cardHot {
+  border-color: rgba(239, 68, 68, 0.75);
+  background: linear-gradient(120deg, #dc2626, #b91c1c);
+  box-shadow: 0 8px 26px rgba(220, 38, 38, 0.35);
+}
+
+.cardHot .tag {
+  color: #fff;
+  background: #7f1d1d;
+}
+
+.cardHot .copy p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cardHot .link {
+  color: #fff;
+}
+
 .tag {
   flex: 0 0 auto;
   font-size: 10px;
