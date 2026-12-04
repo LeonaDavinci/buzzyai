@@ -66,7 +66,11 @@ export default function PaymentLanding({
               <span className={styles.price}>{usd(perMonth)}</span>
               <span className={styles.unit}>
                 {data.unit} ·{" "}
-                {cycle === "yearly" ? "annual billing" : "monthly billing"}
+                {cycle === "biennial"
+                  ? "2-year billing (30 months)"
+                  : cycle === "yearly"
+                    ? "annual billing"
+                    : "monthly billing"}
               </span>
               {(cycle === "yearly" || cycle === "biennial") && (
                 <s className={styles.strike}>
