@@ -326,7 +326,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is MAGI-2 and why is it getting attention?",
-    a: "MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. MAGI-2 is included on Starter with annual or 2-year billing; monthly Starter is limited to core models.",
+    a: "MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. MAGI-2 is included on Starter with annual or 2-year billing, and on Creator and Studio; monthly Starter is limited to core models.",
   },
   {
     q: "What video quality and output volume do I get?",
