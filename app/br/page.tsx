@@ -4,7 +4,7 @@ import styles from "./br.module.css";
 export const metadata: Metadata = {
   title: "Buzzy AI Criador de Vídeos com IA | Crie vídeos virais em segundos",
   description:
-    "Buzzy AI criador de vídeos com IA: a partir de texto ou imagem, com mais de 30 modelos (MAGI-2, Seedance 2.0, Veo 3.1, Kling), crie vídeos virais em segundos. Roteiro, câmera e iluminação em uma única tela. Comece em gen.buzzyai.video.",
+    "Buzzy AI criador de vídeos com IA: a partir de texto ou imagem, com mais de 30 modelos (MAGI-2, Seedance 2.5, Veo 3.1, Kling), crie vídeos virais em segundos. Roteiro, câmera e iluminação em uma única tela. Comece em gen.buzzyai.video.",
   keywords: [
     "buzzy ai criador de vídeos com IA",
     "buzzy ai",
@@ -64,7 +64,7 @@ const features = [
   },
   {
     t: "Mais de 30 modelos",
-    d: "MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3 e muito mais.",
+    d: "MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3 e muito mais.",
   },
 ];
 
@@ -101,7 +101,7 @@ const faqs = [
   },
   {
     q: "Quais modelos posso usar?",
-    a: "São mais de 30 modelos de vídeo e imagem, incluindo MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3, Runway e Grok Imagine. A disponibilidade exata depende do plano.",
+    a: "São mais de 30 modelos de vídeo e imagem, incluindo MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3, Runway e Grok Imagine. A disponibilidade exata depende do plano.",
   },
   {
     q: "Posso criar um vídeo a partir de uma imagem?",

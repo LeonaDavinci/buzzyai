@@ -10,7 +10,7 @@ export default function ModelGrid() {
           Create with the latest models, <span className="gold">one studio for all</span>
         </h2>
         <p className="section-sub">
-          All 30+ models — including Seedance 2.0, MAGI-2 and Runway — live in
+          All 30+ models — including Seedance 2.5, MAGI-2 and Runway — live in
           one canvas. Annual plans, including Starter, unlock the full
           catalogue; monthly Starter uses core models only.
         </p>

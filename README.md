@@ -145,7 +145,7 @@ moving image.
 
 - **Can I use it without any filmmaking background?** — Yes. Every plan includes the Director Canvas with storyboard generation, multi-angle camera control and real-time relighting.
 
-- **Which AI models are supported?** — We bring 30+ leading video and image models into one canvas: Seedance 2.0, Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Runway, Grok Imagine, MAGI-2, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter on annual or 2-year billing unlocks all models — including Seedance, MAGI-2 and Runway. Starter on monthly billing includes core models only. Creator and Studio also unlock the full catalogue, with a priority render queue on Creator and above.
+- **Which AI models are supported?** — We bring 30+ leading video and image models into one canvas: Seedance 2.5, Veo 3.1, Kling 2.5, Wan 2.7, MiniMax H3, Runway, Grok Imagine, MAGI-2, HappyHorse, Pixverse, Hailuo, Gemini Omni, GPT Image, Nano Banana, Seedream, Flux Kontext, Qwen and more. Starter on annual or 2-year billing unlocks all models — including Seedance, MAGI-2 and Runway. Starter on monthly billing includes core models only. Creator and Studio also unlock the full catalogue, with a priority render queue on Creator and above.
 
 - **What is MAGI-2 and why is it getting attention?** — MAGI-2 is Sand.ai's 480B-parameter video model, ranked #1 on the Artificial Analysis image-to-video leaderboard at launch. It generates native 4–30 second 1080p clips with synchronized audio in a single pass, accepts up to 20 mixed reference assets (images, video and audio), and supports prompts up to 20,000 characters for precise shot timing. Its published 1080p rate is about CNY 0.5 per second — roughly one tenth of Seedance 2.5 — so you can iterate far more clips for the same budget. MAGI-2 is included on Starter with annual or 2-year billing; monthly Starter is limited to core models.
 
@@ -153,7 +153,7 @@ moving image.
 
 - **What does the 2-year plan include?** — The 2-year option charges 24 months up front and grants 30 months of access — 6 months free. Credits are issued for all 30 months at once, and the effective monthly rate is 20% lower than annual billing. Annual and 2-year Starter both unlock all models and 1080p video; monthly Starter stays on core models at 720p.
 
-- **What extra do I get when I pay for Starter annually?** — Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.0, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.
+- **What extra do I get when I pay for Starter annually?** — Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.5, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.
 
 - **How do credits work?** — 1,500 credits on Starter, 3,800 on Creator (including this week's 200-credit promo), 8,000 on Studio. Generation cost varies by model, resolution and clip length; the allowance resets each billing cycle.
 

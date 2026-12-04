@@ -6,7 +6,7 @@ export interface ModelItem {
 
 export const models: ModelItem[] = [
   // Flagship video models
-  { name: "Seedance 2.0", desc: "Flagship cinematic video", featured: true },
+  { name: "Seedance 2.5", desc: "Flagship cinematic video", featured: true },
   { name: "Veo 3.1 Quality", desc: "Google's flagship video model", featured: true },
   { name: "Kling 2.5", desc: "High-fidelity physics & motion", featured: true },
   { name: "Wan 2.7", desc: "Open-source state of the art", featured: true },
@@ -17,7 +17,7 @@ export const models: ModelItem[] = [
     featured: true,
   },
   // More video models
-  { name: "Seedance 2.0 Mini", desc: "Fast motion-driven video" },
+  { name: "Seedance 2.5 Mini", desc: "Fast motion-driven video" },
   { name: "Veo 3.1 Fast", desc: "Quick Google video generation" },
   { name: "Kling 2.1 Master", desc: "Master-level detail & control" },
   { name: "Kling 4.0", desc: "Next-generation Kling video" },
@@ -334,7 +334,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What extra do I get when I pay for Starter annually?",
-    a: "Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.0, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.",
+    a: "Annual Starter keeps the same 1,500 credits and 8 parallel tasks, but unlocks the entire model catalogue — including Seedance 2.5, MAGI-2 and Runway — and raises video output from 720p to 1080p. Monthly Starter is limited to core models and 720p video.",
   },
   {
     q: "What does the 2-year plan include?",

@@ -6,7 +6,7 @@ import styles from "./now.module.css";
 export const metadata: Metadata = {
   title: "Buzzy Now AI Video Maker - Create Viral AI Videos Free",
   description:
-    "Buzzy now AI video maker: turn text or images into viral videos with 30+ models (MAGI-2, Seedance 2.0, Veo 3.1, Kling). Storyboard, camera and lighting in one canvas. Start at gen.buzzyai.video.",
+    "Buzzy now AI video maker: turn text or images into viral videos with 30+ models (MAGI-2, Seedance 2.5, Veo 3.1, Kling). Storyboard, camera and lighting in one canvas. Start at gen.buzzyai.video.",
   keywords: [
     "buzzy now ai",
     "buzzy now ai video",
@@ -63,7 +63,7 @@ const features = [
   },
   {
     t: "30+ AI models",
-    d: "MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3 and more.",
+    d: "MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3 and more.",
   },
 ];
 
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: "Which models are available?",
-    a: "There are 30+ video and image models, including MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3, Runway and Grok Imagine. Exact availability depends on your plan.",
+    a: "There are 30+ video and image models, including MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3, Runway and Grok Imagine. Exact availability depends on your plan.",
   },
   {
     q: "Can I make a video from an image?",

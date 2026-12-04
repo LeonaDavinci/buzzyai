@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: "Which models can I direct with?",
-    a: "The canvas is model-agnostic. You can pick from 30+ video and image models — including Veo 3.1, Kling 2.5 and 4.0, Wan 3.0, Seedance 2.0, MiniMax H3 and MAGI-2 — and switch model per shot without leaving the storyboard.",
+    a: "The canvas is model-agnostic. You can pick from 30+ video and image models — including Veo 3.1, Kling 2.5 and 4.0, Wan 3.0, Seedance 2.5, MiniMax H3 and MAGI-2 — and switch model per shot without leaving the storyboard.",
   },
   {
     q: "How do you keep characters consistent between shots?",

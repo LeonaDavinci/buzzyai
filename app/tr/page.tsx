@@ -4,7 +4,7 @@ import styles from "./tr.module.css";
 export const metadata: Metadata = {
   title: "Buzzy AI Yapay Zeka Video Oluşturucu | Viral Videoları Saniyeler İçinde Yap",
   description:
-    "Buzzy AI yapay zeka video oluşturucu: metin veya görselden, 30'dan fazla modelle (MAGI-2, Seedance 2.0, Veo 3.1, Kling) saniyeler içinde viral video yap. Senaryo, kamera ve ışık tek tuvalde. gen.buzzyai.video adresinden başla.",
+    "Buzzy AI yapay zeka video oluşturucu: metin veya görselden, 30'dan fazla modelle (MAGI-2, Seedance 2.5, Veo 3.1, Kling) saniyeler içinde viral video yap. Senaryo, kamera ve ışık tek tuvalde. gen.buzzyai.video adresinden başla.",
   keywords: [
     "buzzy ai yapay zeka video oluşturucu",
     "buzzy ai",
@@ -63,7 +63,7 @@ const features = [
   },
   {
     t: "30'dan fazla model",
-    d: "MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3 ve daha fazlası.",
+    d: "MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3 ve daha fazlası.",
   },
 ];
 
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: "Hangi modelleri kullanabilirim?",
-    a: "MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3, Runway ve Grok Imagine dâhil 30'dan fazla video ve görsel modeli vardır. Kesin kullanılabilirlik planına bağlıdır.",
+    a: "MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3, Runway ve Grok Imagine dâhil 30'dan fazla video ve görsel modeli vardır. Kesin kullanılabilirlik planına bağlıdır.",
   },
   {
     q: "Bir görselden video oluşturabilir miyim?",

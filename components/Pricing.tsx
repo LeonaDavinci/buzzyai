@@ -117,7 +117,7 @@ export default function Pricing() {
                   <div className={styles.perk}>
                     <strong>{p.annualPerk}</strong>
                     <span>
-                      Seedance 2.0, MAGI-2, Runway and every other model — at
+                      Seedance 2.5, MAGI-2, Runway and every other model — at
                       1080p.
                     </span>
                   </div>

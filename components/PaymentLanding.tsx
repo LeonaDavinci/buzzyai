@@ -101,7 +101,7 @@ export default function PaymentLanding({
               <div className={styles.perk}>
                 <strong>{data.annualPerk}</strong>
                 <span>
-                  Seedance 2.0, MAGI-2, Runway and every other model — at 1080p.
+                  Seedance 2.5, MAGI-2, Runway and every other model — at 1080p.
                 </span>
               </div>
             )}

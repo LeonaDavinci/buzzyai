@@ -158,7 +158,7 @@ export default function PricingBoard({
                     <div className={pricing.perk}>
                       <strong>{p.annualPerk}</strong>
                       <span>
-                        Seedance 2.0, MAGI-2, Runway and every other model — at
+                        Seedance 2.5, MAGI-2, Runway and every other model — at
                         1080p.
                       </span>
                     </div>
@@ -313,7 +313,7 @@ export default function PricingBoard({
               <div className={pricing.upsell}>
                 <span>
                   {annualLike
-                    ? "Your annual or 2-year Starter includes every model — Seedance 2.0, MAGI-2, Runway and more — plus 1080p video."
+                    ? "Your annual or 2-year Starter includes every model — Seedance 2.5, MAGI-2, Runway and more — plus 1080p video."
                     : plan.annualUpsell}
                 </span>
                 {billing === "monthly" && (

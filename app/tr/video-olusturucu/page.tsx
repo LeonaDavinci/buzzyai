@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: "Hangi video modelleri var?",
-    a: "MAGI-2, Seedance 2.0, Veo 3.1, Kling, Wan, MiniMax H3, Runway, Grok Imagine ve diğer 30'dan fazla model bulunur. Kullanılabilir modeller planına göre değişir.",
+    a: "MAGI-2, Seedance 2.5, Veo 3.1, Kling, Wan, MiniMax H3, Runway, Grok Imagine ve diğer 30'dan fazla model bulunur. Kullanılabilir modeller planına göre değişir.",
   },
   {
     q: "En uygun maliyetli model hangisi?",

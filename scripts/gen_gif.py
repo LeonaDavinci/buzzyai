@@ -201,7 +201,7 @@ for i in range(N):
         text_center(d, (VIEW[0] + VIEW[2]) // 2, by0 - 28, "Rendering clip...", 14, LIGHT)
         text_center(d, (VIEW[0] + VIEW[2]) // 2, by1 + 14, f"{int(prog*100)}%", 13, GOLD)
         panel(d, *CTRL, "Engine")
-        d.text((CTRL[0] + 12, CTRL[1] + 40), "Model: Seedance 2.0", font=font(12), fill=TEXT2)
+        d.text((CTRL[0] + 12, CTRL[1] + 40), "Model: Seedance 2.5", font=font(12), fill=TEXT2)
         d.text((CTRL[0] + 12, CTRL[1] + 70), "Resolution: 4K", font=font(12), fill=TEXT2)
         d.text((CTRL[0] + 12, CTRL[1] + 100), "Length: 30s", font=font(12), fill=TEXT2)
 
