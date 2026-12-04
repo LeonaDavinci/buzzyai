@@ -20,7 +20,7 @@ export default function PromoStrip() {
           </a>
         </div>
 
-        <div className={styles.card}>
+        <div className={`${styles.card} ${styles.cardDeal}`}>
           <span className={styles.tag}>2-YEAR DEAL</span>
           <div className={styles.copy}>
             <strong>{BIENNIAL_PROMO.title}</strong>
